@@ -1,0 +1,18 @@
+[project]
+name = "comfyui-titanus-engine"
+description = "Modular 10-node physics, proportional scale, fabric tension, and 3D room collision engine for ComfyUI."
+version = "0.1.0"
+license = { text = "GPL-2.0" }
+dependencies = [
+    "torch",
+    "numpy",
+    "Pillow"
+]
+
+[project.urls]
+Repository = "https://github.com"
+
+[tool.comfy]
+PublisherId = "skullgroovestudios"
+DisplayName = "ComfyUI Titanus Engine"
+Icon = ""
