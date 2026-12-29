@@ -28,6 +28,27 @@ Built by **Skull Groove Studios**, `ComfyUI-Titanus-Engine` solves the biggest p
 ### 🔄 How the Pipeline Connects
 1. **Standard Consistency Mode (`1.0x` Scale):** Keep **Node 02 (Lucy)** at `1.0x` to stabilize character faces, outfits, lighting, room boundaries, and eye-lines across normal-scale comic panels or video shots.
 2. **Dynamic Scaling & VFX Mode (`> 1.0x` Scale):** Increase scale in **Node 02 (Lucy)** and feed your story beats into **Node 10 (Roger)** to enforce slow-burn pacing, fabric tension, surface impact, and frame-locked prompt weights.
+---
+
+## 🔌 Exact Node-to-Node Wiring Guide (Step-by-Step)
+
+Connect the **10 Titanus Engine nodes** sequentially from left to right on your ComfyUI canvas, then plug **Node 10 (Roger)** into your standard ComfyUI CLIP Text Encode nodes:
+
+### 1. The 10-Node Telemetry Chain (Left to Right)
+1. **Node 01 (Rita)** `RITA_IDENTITY_PACKET` ➔ **Node 02 (Lucy)** (`rita_identity_packet` input)
+2. **Node 02 (Lucy)** `LUCY_SCALE_PACKET` ➔ **Node 03 (Minnie)** (`lucy_scale_packet` input)
+3. **Node 03 (Minnie)** `MINNIE_APPAREL_PACKET` ➔ **Node 04 (Mina)** (`minnie_apparel_packet` input)
+4. **Node 04 (Mina)** `MINA_COLLISION_PACKET` ➔ **Node 05 (Arika)** (`mina_collision_packet` input)
+5. **Node 05 (Arika)** `ARIKA_PACING_PACKET` ➔ **Node 06 (Archie)** (`arika_pacing_packet` input)
+6. **Node 06 (Archie)** `ARCHIE_LIGHTING_PACKET` ➔ **Node 07 (Rufus)** (`archie_lighting_packet` input)
+7. **Node 07 (Rufus)** `RUFUS_GRAVITY_PACKET` ➔ **Node 08 (Dubie)** (`rufus_gravity_packet` input)
+8. **Node 08 (Dubie)** `DUBIE_DAMAGE_PACKET` ➔ **Node 09 (Rudy)** (`dubie_damage_packet` input)
+9. **Node 09 (Rudy)** `RUDY_GAZE_PACKET` ➔ **Node 10 (Roger)** (`rudy_gaze_packet` input)
+
+### 2. Final Connection to Standard ComfyUI Nodes
+* **Node 10 (Roger)** `TITANUS_MASTER_PROMPT` (`STRING`) ➔ **Positive `CLIP Text Encode (Prompt)`** (`text` input)
+* **Node 10 (Roger)** `TITANUS_NEGATIVE_PROMPT` (`STRING`) ➔ **Negative `CLIP Text Encode (Prompt)`** (`text` input)
+* **Optional Image / Mask Passes:** Any `IMAGE` outputs from **Node 01 (Rita)**, **Node 07 (Rufus)**, or **Node 08 (Dubie)** can be wired directly into standard ComfyUI **ControlNet**, **IPAdapter**, or **Preview Image** nodes.
 
 ---
 
